@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HeartTalk English</title>
+    <meta
+      name="description"
+      content="Bilingual ESL lessons for adults in Vietnam who want warm, respectful English for dating and relationships."
+    >
+    <link rel="preload" href="assets/hero-esl-vietnam.png" as="image">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="HeartTalk English home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" role="img" focusable="false">
+            <path class="mark-bubble" d="M10 11.5h28a5.5 5.5 0 0 1 5.5 5.5v13.5A5.5 5.5 0 0 1 38 36H25l-8.5 6v-6H10a5.5 5.5 0 0 1-5.5-5.5V17A5.5 5.5 0 0 1 10 11.5Z"></path>
+            <path class="mark-heart" d="M24 32s-9.5-5.7-9.5-12.1c0-3 2.1-5.1 4.9-5.1 1.8 0 3.5 1 4.6 2.5 1.1-1.5 2.8-2.5 4.6-2.5 2.8 0 4.9 2.1 4.9 5.1C33.5 26.3 24 32 24 32Z"></path>
+            <path class="mark-letter" d="M17 24.5h14"></path>
+          </svg>
+        </span>
+        <span>HeartTalk English</span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#lessons" data-i18n="navLessons">Lessons</a>
+        <a href="#practice" data-i18n="navPractice">Practice</a>
+        <a href="#pricing" data-i18n="navPricing">Plans</a>
+      </nav>
+      <div class="language-switch" aria-label="Language selector">
+        <button class="lang-btn active" type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button class="lang-btn" type="button" data-lang="vi" aria-pressed="false">VI</button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <img class="hero-image" src="assets/hero-esl-vietnam.png" alt="" aria-hidden="true">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <p class="eyebrow" data-i18n="heroEyebrow">English for real conversations</p>
+          <h1 id="hero-title" data-i18n="heroTitle">Speak with confidence when connection matters.</h1>
+          <p class="hero-copy" data-i18n="heroCopy">
+            Practical ESL lessons for adults in Vietnam who want to date, chat, and build relationships in English with warmth and respect.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#lessons" data-i18n="heroPrimary">Explore lessons</a>
+            <a class="button secondary" href="#practice" data-i18n="heroSecondary">Try a phrase</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="trust-band" aria-label="Course strengths">
+        <div>
+          <strong data-i18n="statOne">12 short modules</strong>
+          <span data-i18n="statOneText">from first message to deeper talks</span>
+        </div>
+        <div>
+          <strong data-i18n="statTwo">Bilingual support</strong>
+          <span data-i18n="statTwoText">English and Vietnamese side by side</span>
+        </div>
+        <div>
+          <strong data-i18n="statThree">Respect-first</strong>
+          <span data-i18n="statThreeText">clear language for boundaries and consent</span>
+        </div>
+      </section>
+
+      <section class="section intro" aria-labelledby="intro-title">
+        <div class="section-kicker" data-i18n="introKicker">Built for Vietnam</div>
+        <div class="intro-grid">
+          <div>
+            <h2 id="intro-title" data-i18n="introTitle">Learn the English people actually use when dating.</h2>
+          </div>
+          <p data-i18n="introCopy">
+            HeartTalk English focuses on practical situations: writing a friendly profile, starting a chat, planning a coffee date, talking about family, and saying what you want kindly.
+          </p>
+        </div>
+      </section>
+
+      <section class="section lessons-section" id="lessons" aria-labelledby="lessons-title">
+        <div class="section-heading">
+          <div>
+            <div class="section-kicker" data-i18n="lessonsKicker">Curriculum</div>
+            <h2 id="lessons-title" data-i18n="lessonsTitle">A gentle path from hello to honesty.</h2>
+          </div>
+          <p data-i18n="lessonsCopy">Each lesson includes useful phrases, pronunciation tips, cultural notes, and role-play prompts.</p>
+        </div>
+        <div class="module-toc" aria-labelledby="toc-title">
+          <div>
+            <p class="section-kicker" data-i18n="tocKicker">Table of contents</p>
+            <h3 id="toc-title" data-i18n="tocTitle">12 modules at a glance</h3>
+          </div>
+          <ol id="moduleToc"></ol>
+        </div>
+        <div class="lesson-grid" id="lessonGrid"></div>
+      </section>
+
+      <section class="section practice-section" id="practice" aria-labelledby="practice-title">
+        <div class="practice-panel">
+          <div>
+            <div class="section-kicker" data-i18n="practiceKicker">Phrase trainer</div>
+            <h2 id="practice-title" data-i18n="practiceTitle">Tap through the phrases before you send the message.</h2>
+            <p data-i18n="practiceCopy">
+              Practice clear, natural English for common dating moments. Switch languages any time for meaning and context.
+            </p>
+          </div>
+          <article class="phrase-card" aria-live="polite">
+            <p class="phrase-label" data-i18n="phraseLabel">Today’s phrase</p>
+            <blockquote id="phraseText"></blockquote>
+            <p id="phraseMeaning" class="phrase-meaning"></p>
+            <button class="button primary phrase-button" type="button" id="nextPhrase" data-i18n="nextPhrase">Next phrase</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="section scenarios-section" aria-labelledby="scenarios-title">
+        <div class="section-heading">
+          <div>
+            <div class="section-kicker" data-i18n="scenariosKicker">Real situations</div>
+            <h2 id="scenarios-title" data-i18n="scenariosTitle">What students practice.</h2>
+          </div>
+        </div>
+        <div class="scenario-list" id="scenarioList"></div>
+      </section>
+
+      <section class="section pricing-section" id="pricing" aria-labelledby="pricing-title">
+        <div class="section-heading">
+          <div>
+            <div class="section-kicker" data-i18n="pricingKicker">Plans</div>
+            <h2 id="pricing-title" data-i18n="pricingTitle">Choose the level of support you need.</h2>
+          </div>
+          <p data-i18n="pricingCopy">Start light, then add coaching when you want personal feedback.</p>
+        </div>
+        <div class="pricing-grid" id="pricingGrid"></div>
+        <div class="course-note">
+          <strong data-i18n="courseNoteTitle">Recommended course length</strong>
+          <p data-i18n="courseNoteText">
+            Plan for 30 total learning hours: 18 guided class hours plus about 12 hours of review and message-writing practice.
+          </p>
+        </div>
+      </section>
+
+      <section class="cta" aria-labelledby="cta-title">
+        <h2 id="cta-title" data-i18n="ctaTitle">Ready to sound like yourself in English?</h2>
+        <p data-i18n="ctaCopy">Build language that is confident, kind, and honest.</p>
+        <a class="button primary" href="mailto:hello@hearttalk.example" data-i18n="ctaButton">Book a free placement chat</a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p data-i18n="footerText">HeartTalk English teaches adult learners. Lessons emphasize respect, consent, and clear communication.</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
