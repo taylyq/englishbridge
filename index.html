@@ -24,9 +24,9 @@
         <span>HeartTalk English</span>
       </a>
       <nav class="nav" aria-label="Primary navigation">
-        <a href="#lessons" data-i18n="navLessons">Lessons</a>
-        <a href="#practice" data-i18n="navPractice">Practice</a>
-        <a href="#pricing" data-i18n="navPricing">Plans</a>
+        <a class="tab-link active" href="#lessons" data-tab="lessons" data-i18n="navLessons">Lessons</a>
+        <a class="tab-link" href="#practice" data-tab="practice" data-i18n="navPractice">Practice</a>
+        <a class="tab-link" href="#pricing" data-tab="plans" data-i18n="navPricing">Plans</a>
       </nav>
       <div class="language-switch" aria-label="Language selector">
         <button class="lang-btn active" type="button" data-lang="en" aria-pressed="true">EN</button>
@@ -45,46 +45,58 @@
             Practical ESL lessons for adults in Vietnam who want to date, chat, and build relationships in English with warmth and respect.
           </p>
           <div class="hero-actions">
-            <a class="button primary" href="#lessons" data-i18n="heroPrimary">Explore lessons</a>
-            <a class="button secondary" href="#practice" data-i18n="heroSecondary">Try a phrase</a>
+            <a class="button primary" href="#lessons" data-tab="lessons" data-i18n="heroPrimary">Explore lessons</a>
+            <a class="button secondary" href="#practice" data-tab="practice" data-i18n="heroSecondary">Try a phrase</a>
           </div>
         </div>
       </section>
 
-      <section class="trust-band" aria-label="Course strengths">
-        <div>
-          <strong data-i18n="statOne">12 short modules</strong>
-          <span data-i18n="statOneText">from first message to deeper talks</span>
-        </div>
-        <div>
-          <strong data-i18n="statTwo">Bilingual support</strong>
-          <span data-i18n="statTwoText">English and Vietnamese side by side</span>
-        </div>
-        <div>
-          <strong data-i18n="statThree">Respect-first</strong>
-          <span data-i18n="statThreeText">clear language for boundaries and consent</span>
-        </div>
-      </section>
+      <div class="tab-shell">
+        <section class="trust-band" aria-label="Course strengths">
+          <div>
+            <strong data-i18n="statOne">12 short modules</strong>
+            <span data-i18n="statOneText">from first message to deeper talks</span>
+          </div>
+          <div>
+            <strong data-i18n="statTwo">Bilingual support</strong>
+            <span data-i18n="statTwoText">English and Vietnamese side by side</span>
+          </div>
+          <div>
+            <strong data-i18n="statThree">Respect-first</strong>
+            <span data-i18n="statThreeText">clear language for boundaries and consent</span>
+          </div>
+        </section>
 
-      <section class="section intro" aria-labelledby="intro-title">
-        <div class="section-kicker" data-i18n="introKicker">Built for Vietnam</div>
-        <div class="intro-grid">
+        <div class="tab-panel active" data-panel="lessons">
+          <section class="section intro" aria-labelledby="intro-title">
+            <div class="section-kicker" data-i18n="introKicker">Built for Vietnam</div>
+            <div class="intro-grid">
           <div>
             <h2 id="intro-title" data-i18n="introTitle">Learn the English people actually use when dating.</h2>
           </div>
           <p data-i18n="introCopy">
             HeartTalk English focuses on practical situations: writing a friendly profile, starting a chat, planning a coffee date, talking about family, and saying what you want kindly.
           </p>
-        </div>
-      </section>
+            </div>
+          </section>
 
-      <section class="section lessons-section" id="lessons" aria-labelledby="lessons-title">
+          <section class="section lessons-section" id="lessons" aria-labelledby="lessons-title">
         <div class="section-heading">
           <div>
             <div class="section-kicker" data-i18n="lessonsKicker">Curriculum</div>
             <h2 id="lessons-title" data-i18n="lessonsTitle">A gentle path from hello to honesty.</h2>
           </div>
           <p data-i18n="lessonsCopy">Each lesson includes useful phrases, pronunciation tips, cultural notes, and role-play prompts.</p>
+        </div>
+        <div class="learning-mode">
+          <div>
+            <strong data-i18n="learningModeTitle">Side-by-side learning mode</strong>
+            <p data-i18n="learningModeText">Show English and Vietnamese together inside lessons and phrase cards.</p>
+          </div>
+          <label class="toggle-control">
+            <input id="bilingualMode" type="checkbox">
+            <span data-i18n="learningModeToggle">Show both</span>
+          </label>
         </div>
         <div class="module-toc" aria-labelledby="toc-title">
           <div>
@@ -94,9 +106,11 @@
           <ol id="moduleToc"></ol>
         </div>
         <div class="lesson-grid" id="lessonGrid"></div>
-      </section>
+          </section>
+        </div>
 
-      <section class="section practice-section" id="practice" aria-labelledby="practice-title">
+        <div class="tab-panel" data-panel="practice">
+          <section class="section practice-section" id="practice" aria-labelledby="practice-title">
         <div class="practice-panel">
           <div>
             <div class="section-kicker" data-i18n="practiceKicker">Phrase trainer</div>
@@ -112,9 +126,43 @@
             <button class="button primary phrase-button" type="button" id="nextPhrase" data-i18n="nextPhrase">Next phrase</button>
           </article>
         </div>
-      </section>
+          </section>
 
-      <section class="section scenarios-section" aria-labelledby="scenarios-title">
+          <section class="section library-section" id="library" aria-labelledby="library-title">
+        <div class="section-heading">
+          <div>
+            <div class="section-kicker" data-i18n="libraryKicker">Phrase library</div>
+            <h2 id="library-title" data-i18n="libraryTitle">Find the right sentence for the moment.</h2>
+          </div>
+          <p data-i18n="libraryCopy">
+            Search practical English phrases by situation, then read the meaning and when to use each one.
+          </p>
+        </div>
+        <div class="library-tools">
+          <label class="search-field">
+            <span data-i18n="searchLabel">Search phrases</span>
+            <input id="phraseSearch" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Try “coffee”, “family”, or “slow down”">
+          </label>
+          <div class="filter-pills" id="phraseFilters" aria-label="Phrase categories"></div>
+        </div>
+        <div class="phrase-library-grid" id="phraseLibraryGrid"></div>
+        <p class="empty-library" id="emptyLibrary" data-i18n="emptyLibrary">No phrases match your search yet.</p>
+          </section>
+
+          <section class="section activities-section" id="activities" aria-labelledby="activities-title">
+        <div class="section-heading">
+          <div>
+            <div class="section-kicker" data-i18n="activitiesKicker">Practice activities</div>
+            <h2 id="activities-title" data-i18n="activitiesTitle">Turn useful phrases into real skill.</h2>
+          </div>
+          <p data-i18n="activitiesCopy">
+            Short drills help students choose better replies, complete phrases, build sentences, and rewrite messages with a warmer tone.
+          </p>
+        </div>
+        <div class="activity-grid" id="activityGrid"></div>
+          </section>
+
+          <section class="section scenarios-section" aria-labelledby="scenarios-title">
         <div class="section-heading">
           <div>
             <div class="section-kicker" data-i18n="scenariosKicker">Real situations</div>
@@ -122,9 +170,28 @@
           </div>
         </div>
         <div class="scenario-list" id="scenarioList"></div>
-      </section>
+          </section>
 
-      <section class="section pricing-section" id="pricing" aria-labelledby="pricing-title">
+          <section class="section safety-section" id="safety" aria-labelledby="safety-title">
+        <div class="section-heading">
+          <div>
+            <div class="section-kicker" data-i18n="safetyKicker">Safety & respect</div>
+            <h2 id="safety-title" data-i18n="safetyTitle">Good English should also keep you safe.</h2>
+          </div>
+          <p data-i18n="safetyCopy">
+            Dating language works best when it protects privacy, supports consent, and helps learners notice pressure or scams early.
+          </p>
+        </div>
+        <div class="safety-grid" id="safetyGrid"></div>
+        <div class="safety-note">
+          <strong data-i18n="safetyNoteTitle">Simple rule</strong>
+          <p data-i18n="safetyNoteText">If someone pressures you for money, private photos, documents, passwords, or urgent decisions, slow down and ask someone you trust before continuing.</p>
+        </div>
+          </section>
+        </div>
+
+        <div class="tab-panel" data-panel="plans">
+          <section class="section pricing-section" id="pricing" aria-labelledby="pricing-title">
         <div class="section-heading">
           <div>
             <div class="section-kicker" data-i18n="pricingKicker">Plans</div>
@@ -139,13 +206,73 @@
             Plan for 30 total learning hours: 18 guided class hours plus about 12 hours of review and message-writing practice.
           </p>
         </div>
-      </section>
+          </section>
 
-      <section class="cta" aria-labelledby="cta-title">
-        <h2 id="cta-title" data-i18n="ctaTitle">Ready to sound like yourself in English?</h2>
-        <p data-i18n="ctaCopy">Build language that is confident, kind, and honest.</p>
-        <a class="button primary" href="mailto:hello@hearttalk.example" data-i18n="ctaButton">Book a free placement chat</a>
-      </section>
+          <section class="cta" aria-labelledby="cta-title">
+        <div class="cta-copy">
+          <h2 id="cta-title" data-i18n="ctaTitle">Ready to sound like yourself in English?</h2>
+          <p data-i18n="ctaCopy">Build language that is confident, kind, and honest.</p>
+        </div>
+        <form class="lead-form" id="leadForm">
+          <div class="form-grid">
+            <label>
+              <span data-i18n="leadName">Name</span>
+              <input name="name" type="text" autocomplete="name" required>
+            </label>
+            <label>
+              <span data-i18n="leadContact">Email or Zalo</span>
+              <input name="contact" type="text" autocomplete="email" required>
+            </label>
+            <label>
+              <span data-i18n="leadLevel">Current English level</span>
+              <select name="level" required>
+                <option value="" data-i18n="leadChoose">Choose one</option>
+                <option value="Beginner">Beginner / A1</option>
+                <option value="Elementary">Elementary / A2</option>
+                <option value="Intermediate">Intermediate / B1</option>
+                <option value="Upper intermediate">Upper intermediate / B2+</option>
+              </select>
+            </label>
+            <label>
+              <span data-i18n="leadPlan">Interested plan</span>
+              <select name="plan" required>
+                <option value="" data-i18n="leadChoose">Choose one</option>
+                <option value="Self-study">Self-study</option>
+                <option value="Guided">Guided</option>
+                <option value="Private coaching">Private coaching</option>
+              </select>
+            </label>
+            <label>
+              <span data-i18n="leadSchedule">Best study time</span>
+              <select name="schedule" required>
+                <option value="" data-i18n="leadChoose">Choose one</option>
+                <option value="Weekday evenings">Weekday evenings</option>
+                <option value="Weekend mornings">Weekend mornings</option>
+                <option value="Weekend afternoons">Weekend afternoons</option>
+                <option value="Flexible">Flexible</option>
+              </select>
+            </label>
+            <label>
+              <span data-i18n="leadGoal">Main goal</span>
+              <select name="goal" required>
+                <option value="" data-i18n="leadChoose">Choose one</option>
+                <option value="Dating profile">Dating profile</option>
+                <option value="First messages">First messages</option>
+                <option value="Meeting in person">Meeting in person</option>
+                <option value="Serious relationship conversations">Serious relationship conversations</option>
+              </select>
+            </label>
+          </div>
+          <label>
+            <span data-i18n="leadMessage">Anything you want help with?</span>
+            <textarea name="message" rows="4" data-i18n-placeholder="leadMessagePlaceholder" placeholder="Tell us about your goals, schedule, or English worries."></textarea>
+          </label>
+          <button class="button primary" type="submit" data-i18n="ctaButton">Book a free placement chat</button>
+          <p class="form-status" id="leadStatus" aria-live="polite"></p>
+        </form>
+          </section>
+        </div>
+      </div>
     </main>
 
     <footer class="site-footer">
